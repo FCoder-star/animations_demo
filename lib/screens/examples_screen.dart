@@ -16,7 +16,6 @@ class ExamplesScreen extends StatelessWidget {
         title: const Text('综合示例'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
         children: [
           // 页面说明
           _buildIntroCard(),
@@ -24,52 +23,52 @@ class ExamplesScreen extends StatelessWidget {
 
           // 1. 动画菜单
           DemoCard(
+            height: 500,
             title: '浮动菜单',
             description: '圆形排列的展开式菜单',
             difficulty: 4,
             tags: const ['Staggered', 'Elastic', '圆形布局'],
-            height: 450,
             child: const FloatingMenu(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '底部导航',
             description: '带动画效果的底部导航栏',
             difficulty: 3,
             tags: const ['Scale', 'TextStyle', '状态切换'],
-            height: 400,
             child: const BottomNavMenu(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '侧边抽屉',
             description: '交错出现的侧边菜单',
             difficulty: 4,
             tags: const ['Slide', 'Staggered', 'Transform'],
-            height: 450,
             child: const SideDrawerMenu(),
           ),
           const SizedBox(height: 16),
 
           // 2. 引导页
           DemoCard(
+            height: 680,
             title: '应用引导页',
             description: 'PageView滑动引导',
             difficulty: 4,
             tags: const ['PageView', 'Scale', 'Indicator'],
-            height: 550,
             child: const OnboardingScreen(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '步骤引导',
             description: '线性步骤指示器',
             difficulty: 3,
             tags: const ['Stepper', 'AnimatedContainer'],
-            height: 450,
             child: const SimpleOnboarding(),
           ),
           const SizedBox(height: 24),

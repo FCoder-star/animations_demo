@@ -171,7 +171,7 @@ class _FadeInDemoState extends State<FadeInDemo> {
         // 使用 FadeAnimation
         if (_visible)
           FadeAnimation(
-            duration: const Duration(milliseconds: 800),
+            duration: const Duration(milliseconds: 3000),
             child: Container(
               width: 150,
               height: 150,

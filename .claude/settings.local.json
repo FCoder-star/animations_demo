@@ -3,7 +3,10 @@
     "allow": [
       "WebSearch",
       "Bash(flutter pub get:*)",
-      "Bash(flutter analyze:*)"
+      "Bash(flutter analyze:*)",
+      "mcp__dart__get_runtime_errors",
+      "mcp__dart__hot_reload",
+      "mcp__dart__connect_dart_tooling_daemon"
     ]
   },
   "enableAllProjectMcpServers": true,

@@ -380,11 +380,12 @@ class InkRippleDemo extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Container(
-          height: 200,
+          height: 360,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
           ),
           child: GridView.count(
+            physics: NeverScrollableScrollPhysics(),
             crossAxisCount: 2,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,

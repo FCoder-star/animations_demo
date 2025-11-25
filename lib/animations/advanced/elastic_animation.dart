@@ -239,7 +239,7 @@ class _ElasticMenuDemoState extends State<ElasticMenuDemo>
             parent: _controller,
             curve: Interval(
               index * 0.1,
-              0.5 + index * 0.1,
+              0.4 + index * 0.1,
               curve: Curves.elasticOut,
             ),
           );
@@ -338,8 +338,8 @@ class _ElasticIconDemoState extends State<ElasticIconDemo>
             final animation = CurvedAnimation(
               parent: _controller,
               curve: Interval(
-                index * 0.15,
-                0.6 + index * 0.15,
+                index * 0.12,
+                0.5 + index * 0.12,
                 curve: Curves.elasticOut,
               ),
             );

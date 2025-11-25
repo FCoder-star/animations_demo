@@ -233,12 +233,7 @@ class _DraggableSpringDemoState extends State<DraggableSpringDemo>
       duration: const Duration(seconds: 1),
     );
 
-    _animation = Tween<Offset>(
-      begin: Offset.zero,
-      end: Offset.zero,
-    ).animate(_controller);
-
-    _animation.addListener(() {
+    _controller.addListener(() {
       setState(() {
         _offset = _animation.value;
       });
@@ -258,8 +253,7 @@ class _DraggableSpringDemoState extends State<DraggableSpringDemo>
 
   void _onPanUpdate(DragUpdateDetails details) {
     setState(() {
-      _offset = _startOffset + details.localPosition - details.localPosition +
-                Offset(details.localPosition.dx, details.localPosition.dy);
+      _offset += details.delta;
     });
   }
 
@@ -274,7 +268,7 @@ class _DraggableSpringDemoState extends State<DraggableSpringDemo>
     final simulation = SpringSimulation(
       spring,
       0.0,  // 当前位置（归一化）
-      0.0,  // 目标位置（中心）
+      1.0,  // 目标位置
       0.0,  // 初始速度
     );
 
@@ -375,7 +369,7 @@ class _CustomSpringDemoState extends State<CustomSpringDemo>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(seconds: 1),
     );
 
     _animation = _controller;
@@ -409,13 +403,14 @@ class _CustomSpringDemoState extends State<CustomSpringDemo>
           animation: _animation,
           builder: (context, child) {
             return Transform.translate(
-              offset: Offset(0, -100 * _animation.value),
+              offset: Offset(0, -80 * _animation.value),
               child: child,
             );
           },
           child: Container(
             width: 80,
             height: 80,
+            margin: EdgeInsets.only(top: 50),
             decoration: BoxDecoration(
               gradient: AppColors.gradientOrange,
               shape: BoxShape.circle,
@@ -428,7 +423,7 @@ class _CustomSpringDemoState extends State<CustomSpringDemo>
           ),
         ),
 
-        const SizedBox(height: 120),
+
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),

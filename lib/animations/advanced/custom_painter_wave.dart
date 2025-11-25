@@ -314,7 +314,7 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
   late AnimationController _controller;
 
   double _frequency = 2.0;
-  double _amplitude = 20.0;
+  double _amplitude = 30.0;
   double _speed = 1.0;
 
   @override
@@ -341,28 +341,114 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        const Text(
+          '调节参数控制波浪',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 16),
+
         Container(
-          height: 200,
+          height: 220,
           margin: const EdgeInsets.symmetric(horizontal: 24),
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.purple.shade50,
+                Colors.purple.shade100,
+              ],
+            ),
             borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.purple.shade300, width: 2),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.purple.withOpacity(0.2),
+                blurRadius: 10,
+                spreadRadius: 2,
+              ),
+            ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: WavePainter(
-                    phase: _controller.value * 2 * math.pi,
-                    color: Colors.purple,
-                    frequency: _frequency,
-                    amplitude: _amplitude,
+            borderRadius: BorderRadius.circular(14),
+            child: Stack(
+              children: [
+                // 背景网格
+                CustomPaint(
+                  size: Size.infinite,
+                  painter: _GridBackgroundPainter(),
+                ),
+                // 波浪层
+                AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, child) {
+                    return CustomPaint(
+                      size: Size.infinite,
+                      painter: WavePainter(
+                        phase: _controller.value * 2 * math.pi,
+                        color: Colors.purple.withOpacity(0.6),
+                        frequency: _frequency,
+                        amplitude: _amplitude,
+                      ),
+                    );
+                  },
+                ),
+                // 参数显示
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.9),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 8,
+                          spreadRadius: 1,
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '频率: ${_frequency.toStringAsFixed(1)}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.purple,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '振幅: ${_amplitude.toStringAsFixed(0)}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.purple,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '速度: ${_speed.toStringAsFixed(1)}x',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.purple,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                );
-              },
+                ),
+              ],
             ),
           ),
         ),
@@ -374,7 +460,8 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
           child: Column(
             children: [
               _buildSlider(
-                '频率 (Frequency)',
+                '频率',
+                '波峰数量',
                 _frequency,
                 0.5,
                 5.0,
@@ -383,22 +470,26 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
                     _frequency = value;
                   });
                 },
+                Icons.waves,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               _buildSlider(
-                '振幅 (Amplitude)',
+                '振幅',
+                '波浪高度',
                 _amplitude,
-                5.0,
-                50.0,
+                10.0,
+                60.0,
                 (value) {
                   setState(() {
                     _amplitude = value;
                   });
                 },
+                Icons.height,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               _buildSlider(
-                '速度 (Speed)',
+                '速度',
+                '流动快慢',
                 _speed,
                 0.1,
                 3.0,
@@ -408,6 +499,7 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
                     _updateSpeed();
                   });
                 },
+                Icons.speed,
               ),
             ],
           ),
@@ -418,36 +510,95 @@ class _InteractiveWaveDemoState extends State<InteractiveWaveDemo>
 
   Widget _buildSlider(
     String label,
+    String description,
     double value,
     double min,
     double max,
     ValueChanged<double> onChanged,
+    IconData icon,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(fontSize: 14)),
+            Icon(icon, size: 18, color: Colors.purple),
+            const SizedBox(width: 8),
             Text(
-              value.toStringAsFixed(1),
+              label,
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
             ),
+            const SizedBox(width: 8),
+            Text(
+              description,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey.shade600,
+              ),
+            ),
+            const Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.purple.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                value.toStringAsFixed(1),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.purple,
+                ),
+              ),
+            ),
           ],
         ),
+        const SizedBox(height: 4),
         Slider(
           value: value,
           min: min,
           max: max,
           onChanged: onChanged,
+          activeColor: Colors.purple,
         ),
       ],
     );
   }
+}
+
+// 网格背景绘制器
+class _GridBackgroundPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.purple.withOpacity(0.1)
+      ..strokeWidth = 1;
+
+    // 绘制水平线
+    for (double y = 0; y < size.height; y += 20) {
+      canvas.drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        paint,
+      );
+    }
+
+    // 中心线加粗
+    paint.strokeWidth = 2;
+    paint.color = Colors.purple.withOpacity(0.3);
+    canvas.drawLine(
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
 /// CircularWaveDemo - 圆形扩散波浪

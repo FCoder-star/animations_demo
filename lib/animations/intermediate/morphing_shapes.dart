@@ -28,7 +28,7 @@ class _MorphingShapesState extends State<MorphingShapes>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 5000),
     );
 
     _animation = CurvedAnimation(

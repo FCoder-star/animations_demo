@@ -166,6 +166,7 @@ class ShimmerListDemo extends StatelessWidget {
           child: Shimmer(
             child: ListView.builder(
               itemCount: 4,
+              physics: NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.all(8),
               itemBuilder: (context, index) {
                 return Container(

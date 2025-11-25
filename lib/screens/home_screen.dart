@@ -9,12 +9,13 @@ import 'examples_screen.dart';
 /// 主页面 - 动画分类导航
 ///
 /// 展示所有动画分类的入口，包括：
-/// - 基础动画（5个组件）
-/// - 中级动画（5个组件）
-/// - 高级动画（6个组件）
-/// - 手势交互动画（5个组件）
-/// - UI 特效动画（9个组件）
-/// - 综合示例（4个场景）
+/// - 基础动画（12个组件）
+/// - 中级动画（11个组件）
+/// - 高级动画（24个组件）
+/// - 手势交互动画（15个组件）
+/// - 综合示例（5个场景）
+///
+/// 总计：67个动画组件
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -104,7 +105,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              '一个全面的 Flutter 自定义动画演示项目，包含 34 个精心设计的动画组件，'
+              '一个全面的 Flutter 自定义动画演示项目，包含 67 个精心设计的动画组件，'
               '涵盖所有核心动画概念和实战场景。每个组件都配有详细注释和性能优化技巧。',
               style: TextStyle(
                 fontSize: 14,
@@ -135,7 +136,7 @@ class HomeScreen extends StatelessWidget {
     final categories = [
       CategoryItem(
         title: '基础动画',
-        subtitle: '5 个组件',
+        subtitle: '12 个组件',
         icon: Icons.stars,
         gradient: AppColors.gradientBlue,
         difficulty: 1,
@@ -150,7 +151,7 @@ class HomeScreen extends StatelessWidget {
       ),
       CategoryItem(
         title: '中级动画',
-        subtitle: '5 个组件',
+        subtitle: '11 个组件',
         icon: Icons.layers,
         gradient: AppColors.gradientPurple,
         difficulty: 3,
@@ -165,7 +166,7 @@ class HomeScreen extends StatelessWidget {
       ),
       CategoryItem(
         title: '高级动画',
-        subtitle: '6 个组件',
+        subtitle: '24 个组件',
         icon: Icons.rocket_launch,
         gradient: AppColors.gradientOrange,
         difficulty: 4,
@@ -180,7 +181,7 @@ class HomeScreen extends StatelessWidget {
       ),
       CategoryItem(
         title: '交互 & 特效',
-        subtitle: '4 个组件',
+        subtitle: '15 个组件',
         icon: Icons.touch_app,
         gradient: AppColors.gradientGreen,
         difficulty: 3,
@@ -310,108 +311,119 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// 构建综合示例网格
+  /// 构建综合示例大卡片
   Widget _buildExamplesGrid(BuildContext context) {
-    final examples = [
-      ExampleItem(
-        title: '动画菜单',
-        icon: Icons.menu,
-        color: AppColors.primary,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const ExamplesScreen(),
-            ),
-          );
-        },
-      ),
-      ExampleItem(
-        title: '引导页',
-        icon: Icons.swipe,
-        color: AppColors.secondary,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const ExamplesScreen(),
-            ),
-          );
-        },
-      ),
-      ExampleItem(
-        title: '综合示例',
-        icon: Icons.apps,
-        color: AppColors.success,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const ExamplesScreen(),
-            ),
-          );
-        },
-      ),
-      ExampleItem(
-        title: '更多示例',
-        icon: Icons.star,
-        color: AppColors.warning,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const ExamplesScreen(),
-            ),
-          );
-        },
-      ),
-    ];
-
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: 1.5,
-      ),
-      itemCount: examples.length,
-      itemBuilder: (context, index) {
-        return _buildExampleCard(examples[index]);
-      },
-    );
-  }
-
-  /// 构建示例卡片
-  Widget _buildExampleCard(ExampleItem item) {
     return Card(
-      elevation: 2,
+      elevation: 4,
       child: InkWell(
-        onTap: item.onTap,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => const ExamplesScreen(),
+            ),
+          );
+        },
         borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: item.color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: item.color.withOpacity(0.3),
-              width: 2,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF667eea), Color(0xFF764ba2)],
             ),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
+          padding: const EdgeInsets.all(32),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                item.icon,
-                size: 40,
-                color: item.color,
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(
+                      Icons.star_outline,
+                      color: AppColors.white,
+                      size: 40,
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '综合示例',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.white,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          '动画菜单 • 引导页 • 加载动画 • 更多...',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              Text(
-                item.title,
+              const SizedBox(height: 20),
+              const Text(
+                '探索由多个动画组件组合而成的完整交互场景，包括浮动菜单、引导页面、加载效果等实战示例。',
                 style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: item.color,
+                  fontSize: 15,
+                  color: AppColors.white,
+                  height: 1.5,
                 ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    '5 个综合示例',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '进入',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward,
+                          color: AppColors.white,
+                          size: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -440,9 +452,9 @@ class HomeScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildStatItem('34', '动画组件', Icons.animation),
-                _buildStatItem('6', '难度级别', Icons.leaderboard),
-                _buildStatItem('4', '综合示例', Icons.star),
+                _buildStatItem('67', '动画组件', Icons.animation),
+                _buildStatItem('5', '难度级别', Icons.leaderboard),
+                _buildStatItem('5', '综合示例', Icons.star),
               ],
             ),
           ],
@@ -520,21 +532,6 @@ class CategoryItem {
     required this.gradient,
     required this.difficulty,
     required this.description,
-    required this.onTap,
-  });
-}
-
-/// 示例项数据模型
-class ExampleItem {
-  final String title;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  const ExampleItem({
-    required this.title,
-    required this.icon,
-    required this.color,
     required this.onTap,
   });
 }

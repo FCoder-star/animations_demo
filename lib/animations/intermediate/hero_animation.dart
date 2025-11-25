@@ -63,10 +63,13 @@ class HeroAnimationDemo extends StatelessWidget {
                       SizedBox(height: 8),
                       Text(
                         '点击我',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
+                          fontFamily: '',
+                          decoration: TextDecoration.none,
                         ),
                       ),
                     ],
@@ -105,28 +108,41 @@ class HeroDetailPage extends StatelessWidget {
               gradient: AppColors.gradientPurple,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.image, size: 100, color: Colors.white),
-                SizedBox(height: 16),
-                Text(
-                  'Hero 动画',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.image, size: 100, color: Colors.white),
+                    SizedBox(height: 16),
+                    Text(
+                      'Hero 动画',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: '',
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      '共享元素平滑过渡',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 16,
+                        fontFamily: '',
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 8),
-                Text(
-                  '共享元素平滑过渡',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -169,10 +185,13 @@ class HeroGridDemo extends StatelessWidget {
                   child: Center(
                     child: Text(
                       '${index + 1}',
+                      textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
+                        fontFamily: '',
+                        decoration: TextDecoration.none,
                       ),
                     ),
                   ),
@@ -209,10 +228,13 @@ class HeroGridDetailPage extends StatelessWidget {
             child: Center(
               child: Text(
                 '${index + 1}',
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 80,
                   fontWeight: FontWeight.bold,
+                  fontFamily: '',
+                  decoration: TextDecoration.none,
                 ),
               ),
             ),
