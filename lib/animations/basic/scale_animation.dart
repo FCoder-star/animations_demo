@@ -146,7 +146,7 @@ class _ScaleInDemoState extends State<ScaleInDemo> {
       children: [
         if (_visible)
           ScaleAnimation(
-            duration: const Duration(milliseconds: 600),
+            duration: const Duration(milliseconds: 3000),
             curve: Curves.elasticOut,
             beginScale: 0.0,
             endScale: 1.0,
@@ -256,7 +256,7 @@ class PulseDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: PulseAnimation(
-        duration: const Duration(milliseconds: 800),
+        duration: const Duration(milliseconds: 300),
         minScale: 0.95,
         maxScale: 1.05,
         child: Container(

@@ -44,6 +44,7 @@ class _SimpleSwipeToDeleteState extends State<SimpleSwipeToDelete> {
             borderRadius: BorderRadius.circular(12),
           ),
           child: ListView.builder(
+            physics: NeverScrollableScrollPhysics(),
             itemCount: _items.length,
             itemBuilder: (context, index) {
               final item = _items[index];
@@ -131,6 +132,7 @@ class _CustomSwipeToDeleteState extends State<CustomSwipeToDelete> {
             borderRadius: BorderRadius.circular(12),
           ),
           child: ListView.builder(
+            physics: NeverScrollableScrollPhysics(),
             itemCount: _items.length,
             itemBuilder: (context, index) {
               final item = _items[index];

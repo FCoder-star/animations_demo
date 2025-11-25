@@ -19,8 +19,8 @@ class AnimatedListDemo extends StatefulWidget {
 
 class _AnimatedListDemoState extends State<AnimatedListDemo> {
   final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
-  final List<String> _items = ['项目 1', '项目 2', '项目 3'];
-  int _nextItem = 4;
+  final List<String> _items = ['项目 1'];
+  int _nextItem = 1;
 
   void _addItem() {
     final index = _items.length;
@@ -68,6 +68,7 @@ class _AnimatedListDemoState extends State<AnimatedListDemo> {
       children: [
         Expanded(
           child: AnimatedList(
+            physics: NeverScrollableScrollPhysics(),
             key: _listKey,
             initialItemCount: _items.length,
             itemBuilder: (context, index, animation) {

@@ -24,7 +24,6 @@ class BasicAnimationsScreen extends StatelessWidget {
         title: const Text('基础动画'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
         children: [
           // 页面说明
           _buildIntroCard(),
@@ -32,11 +31,11 @@ class BasicAnimationsScreen extends StatelessWidget {
 
           // 1. 淡入淡出动画
           DemoCard(
+            height: 500,
             title: '淡入淡出动画',
             description: '使用 AnimationController 和 Tween 控制透明度',
             difficulty: 1,
             tags: const ['AnimationController', 'Tween', 'FadeTransition'],
-            height: 350,
             child: const FadeInDemo(),
           ),
           const SizedBox(height: 16),
@@ -44,10 +43,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 2. 缩放动画
           DemoCard(
             title: '缩放动画',
+            height: 500,
             description: '使用 ScaleTransition 创建缩放效果',
             difficulty: 1,
             tags: const ['ScaleTransition', 'Tween<double>', 'Transform.scale'],
-            height: 350,
             child: const ScaleInDemo(),
           ),
           const SizedBox(height: 16),
@@ -55,10 +54,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 3. 脉冲动画
           DemoCard(
             title: '脉冲动画',
+            height: 500,
             description: '循环缩放动画，创建脉冲效果',
             difficulty: 1,
             tags: const ['循环动画', 'repeat()'],
-            height: 250,
             child: const PulseDemo(),
           ),
           const SizedBox(height: 16),
@@ -66,10 +65,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 4. 旋转动画
           DemoCard(
             title: '旋转加载器',
+            height: 500,
             description: '使用 RotationTransition 创建旋转效果',
             difficulty: 1,
             tags: const ['RotationTransition', '弧度转换'],
-            height: 250,
             child: const SpinnerDemo(),
           ),
           const SizedBox(height: 16),
@@ -77,10 +76,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 5. 翻转动画
           DemoCard(
             title: '卡片翻转',
+            height: 500,
             description: '180度翻转效果，正反面切换',
             difficulty: 2,
             tags: const ['Transform', 'Matrix4', '3D变换'],
-            height: 350,
             child: const FlipDemo(),
           ),
           const SizedBox(height: 16),
@@ -88,10 +87,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 6. 滑动动画
           DemoCard(
             title: '滑动进入',
+            height: 580,
             description: '使用 SlideTransition 创建滑动效果',
             difficulty: 1,
             tags: const ['SlideTransition', 'Offset', '方向控制'],
-            height: 420,
             child: const SlideInDemo(),
           ),
           const SizedBox(height: 16),
@@ -99,10 +98,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 7. 颜色渐变
           DemoCard(
             title: '颜色过渡',
+            height: 500,
             description: '使用 ColorTween 创建颜色渐变效果',
             difficulty: 1,
             tags: const ['ColorTween', 'Color.lerp', 'AnimatedBuilder'],
-            height: 250,
             child: const SimpleColorTransition(),
           ),
           const SizedBox(height: 16),
@@ -110,10 +109,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 8. 彩虹动画
           DemoCard(
             title: '彩虹循环',
+            height: 500,
             description: '多个颜色之间的循环渐变',
             difficulty: 2,
             tags: const ['多色渐变', 'addStatusListener'],
-            height: 250,
             child: const RainbowAnimation(),
           ),
           const SizedBox(height: 16),
@@ -121,10 +120,10 @@ class BasicAnimationsScreen extends StatelessWidget {
           // 9. 渐变动画
           DemoCard(
             title: '渐变色动画',
+            height: 500,
             description: '动态渐变效果',
             difficulty: 2,
             tags: const ['LinearGradient', '渐变动画'],
-            height: 250,
             child: const GradientAnimation(),
           ),
           const SizedBox(height: 16),
@@ -232,10 +231,10 @@ class BasicAnimationsScreen extends StatelessWidget {
         // 可交互的淡入淡出
         DemoCard(
           title: '手动控制 - 淡入淡出',
+          height: 500,
           description: '通过按钮控制动画的播放',
           difficulty: 2,
           tags: const ['手动控制', 'GlobalKey'],
-          height: 350,
           child: const InteractiveFadeDemo(),
         ),
         const SizedBox(height: 16),
@@ -243,10 +242,10 @@ class BasicAnimationsScreen extends StatelessWidget {
         // 可交互的缩放
         DemoCard(
           title: '手动控制 - 缩放',
+          height: 500,
           description: '灵活控制放大缩小',
           difficulty: 2,
           tags: const ['forward()', 'reverse()'],
-          height: 350,
           child: const InteractiveScaleDemo(),
         ),
         const SizedBox(height: 16),
@@ -254,10 +253,10 @@ class BasicAnimationsScreen extends StatelessWidget {
         // 可交互的颜色
         DemoCard(
           title: '手动控制 - 颜色',
+          height: 500,
           description: '随机切换颜色',
           difficulty: 2,
           tags: const ['随机颜色', 'ColorTween'],
-          height: 320,
           child: const InteractiveColorDemo(),
         ),
       ],

@@ -106,7 +106,7 @@ class _FloatingMenuState extends State<FloatingMenu>
           child: Transform.scale(
             scale: scale,
             child: Opacity(
-              opacity: scale,
+              opacity: scale.clamp(0.0, 1.0),
               child: child,
             ),
           ),
@@ -425,7 +425,7 @@ class _SideDrawerMenuState extends State<SideDrawerMenu>
                             return Transform.translate(
                               offset: Offset(-50 * (1 - animation.value), 0),
                               child: Opacity(
-                                opacity: animation.value,
+                                opacity: animation.value.clamp(0.0, 1.0),
                                 child: child,
                               ),
                             );

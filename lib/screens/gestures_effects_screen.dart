@@ -22,7 +22,6 @@ class GesturesAndEffectsScreen extends StatelessWidget {
         title: const Text('手势交互 & UI特效'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
         children: [
           // 页面说明
           _buildIntroCard(),
@@ -34,72 +33,72 @@ class GesturesAndEffectsScreen extends StatelessWidget {
 
           // 1. 滑动删除
           DemoCard(
+            height: 500,
             title: '简单滑动删除',
             description: '使用 Dismissible 实现滑动删除',
             difficulty: 2,
             tags: const ['Dismissible', 'onDismissed'],
-            height: 400,
             child: const SimpleSwipeToDelete(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '自定义滑动删除',
             description: '向右完成，向左删除',
             difficulty: 3,
             tags: const ['confirmDismiss', '双向操作'],
-            height: 400,
             child: const CustomSwipeToDelete(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '手动控制滑动',
             description: '自定义拖动和回弹逻辑',
             difficulty: 4,
             tags: const ['GestureDetector', '阈值触发'],
-            height: 350,
             child: const ManualSwipeToDelete(),
           ),
           const SizedBox(height: 16),
 
           // 2. 交互式查看器
           DemoCard(
+            height: 500,
             title: '简单交互式查看器',
             description: '双指捏合缩放，单指拖动平移',
             difficulty: 2,
             tags: const ['InteractiveViewer', 'minScale', 'maxScale'],
-            height: 400,
             child: const SimpleInteractiveViewer(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 560,
             title: '图片缩放查看器',
             description: '带缩放控制和重置功能',
             difficulty: 3,
             tags: const ['TransformationController', '实时显示'],
-            height: 420,
             child: const ImageZoomViewer(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 580,
             title: '自定义平移缩放',
             description: '手动处理 ScaleUpdateDetails',
             difficulty: 4,
             tags: const ['GestureDetector', 'onScaleUpdate'],
-            height: 480,
             child: const CustomPanZoom(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '双击缩放',
             description: '双击切换缩放状态',
             difficulty: 2,
             tags: const ['onDoubleTap', '动画过渡'],
-            height: 300,
             child: const DoubleTapZoom(),
           ),
           const SizedBox(height: 24),
@@ -110,82 +109,82 @@ class GesturesAndEffectsScreen extends StatelessWidget {
 
           // 3. 涟漪效果
           DemoCard(
+            height: 500,
             title: '简单涟漪',
             description: '点击产生单个涟漪扩散',
             difficulty: 3,
             tags: const ['CustomPainter', '圆形扩散'],
-            height: 350,
             child: const SimpleRipple(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '多重涟漪',
             description: '多个涟漪依次扩散',
             difficulty: 3,
             tags: const ['多层动画', '延迟效果'],
-            height: 350,
             child: const MultiRipple(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '连续涟漪',
             description: '雷达扫描效果',
             difficulty: 3,
             tags: const ['循环动画', '透明度渐变'],
-            height: 300,
             child: const ContinuousRipple(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 580,
             title: 'Ink涟漪效果',
             description: 'Material Design 风格',
             difficulty: 2,
             tags: const ['InkWell', 'Material'],
-            height: 300,
             child: const InkRippleDemo(),
           ),
           const SizedBox(height: 16),
 
           // 4. 闪光加载
           DemoCard(
+            height: 500,
             title: '简单闪光效果',
             description: '卡片骨架屏加载',
             difficulty: 3,
             tags: const ['Shimmer', 'LinearGradient'],
-            height: 330,
             child: const SimpleShimmerDemo(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '闪光列表',
             description: '列表加载骨架屏',
             difficulty: 3,
             tags: const ['ListView', '骨架屏'],
-            height: 400,
             child: const ShimmerListDemo(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 500,
             title: '闪光卡片',
             description: '个人信息卡片加载',
             difficulty: 3,
             tags: const ['复杂布局', '自定义颜色'],
-            height: 330,
             child: const ShimmerCardDemo(),
           ),
           const SizedBox(height: 16),
 
           DemoCard(
+            height: 330,
             title: '加载状态切换',
             description: '切换加载和内容状态',
             difficulty: 3,
             tags: const ['AnimatedSwitcher', '状态管理'],
-            height: 250,
             child: const LoadingStateDemo(),
           ),
           const SizedBox(height: 24),
