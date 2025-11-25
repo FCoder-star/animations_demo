@@ -6,6 +6,12 @@ import '../../core/constants/app_colors.dart';
 ///
 /// 演示如何让多个动画按顺序依次播放，一个动画完成后再开始下一个。
 ///
+/// ⛓️ 执行模式：串行动画（Sequence）
+/// - 使用多个 AnimationController
+/// - 动画依次执行，不重叠
+/// - 通过 addStatusListener 监听完成状态
+/// - 一个完成后触发下一个
+///
 /// 核心概念：
 /// - addStatusListener: 监听动画状态变化
 /// - AnimationStatus.completed: 动画完成状态

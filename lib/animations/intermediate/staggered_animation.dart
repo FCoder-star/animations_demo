@@ -7,6 +7,12 @@ import '../../core/constants/app_colors.dart';
 /// 演示如何使用一个 AnimationController 控制多个动画，
 /// 通过 Interval 让它们在不同的时间区间内播放，创造出交错效果。
 ///
+/// 🎵 执行模式：交错动画（Stagger）
+/// - 使用单个 AnimationController
+/// - 多个动画按时间间隔依次开始
+/// - 所有动画并行执行，但开始时间不同
+/// - 形成波浪式的视觉效果
+///
 /// 核心概念：
 /// - 单个 AnimationController 控制多个动画
 /// - Interval: 定义动画在时间轴上的区间

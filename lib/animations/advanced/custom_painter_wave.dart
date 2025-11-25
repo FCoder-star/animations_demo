@@ -165,6 +165,12 @@ class SimpleWaveDemo extends StatelessWidget {
 }
 
 /// MultiWaveDemo - 多层波浪演示
+///
+/// 🔀 执行模式：并行动画（Parallel）
+/// - 使用单个 AnimationController
+/// - 多个波浪层同时动画
+/// - 每层具有不同的速度和透明度
+/// - 创建立体的视觉效果
 class MultiWaveDemo extends StatefulWidget {
   const MultiWaveDemo({super.key});
 
